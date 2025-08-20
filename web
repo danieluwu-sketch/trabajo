@@ -1,0 +1,53 @@
+// Simula almacenamiento de notas y mensajes en localStorage
+document.addEventListener("DOMContentLoaded", () => {
+  loadNotes();
+  loadChat();
+});
+
+function postNote() {
+  const input = document.getElementById("note-input");
+  const note = input.value.trim();
+  if (note === "") return;
+
+  const notes = JSON.parse(localStorage.getItem("notes") || "[]");
+  notes.unshift({ text: note, date: new Date().toLocaleString() });
+  localStorage.setItem("notes", JSON.stringify(notes));
+  input.value = "";
+  loadNotes();
+}
+
+function loadNotes() {
+  const container = document.getElementById("notes-container");
+  const notes = JSON.parse(localStorage.getItem("notes") || "[]");
+  container.innerHTML = "";
+  notes.forEach(note => {
+    const div = document.createElement("div");
+    div.className = "note";
+    div.innerHTML = `<strong>${note.date}</strong><br>${note.text}`;
+    container.appendChild(div);
+  });
+}
+
+function sendMessage() {
+  const input = document.getElementById("chat-input");
+  const message = input.value.trim();
+  if (message === "") return;
+
+  const messages = JSON.parse(localStorage.getItem("chat") || "[]");
+  messages.push({ text: message, time: new Date().toLocaleTimeString() });
+  localStorage.setItem("chat", JSON.stringify(messages));
+  input.value = "";
+  loadChat();
+}
+
+function loadChat() {
+  const chatBox = document.getElementById("chat-box");
+  const messages = JSON.parse(localStorage.getItem("chat") || "[]");
+  chatBox.innerHTML = "";
+  messages.forEach(msg => {
+    const div = document.createElement("div");
+    div.className = "message";
+    div.innerHTML = `<em>${msg.time}</em>: ${msg.text}`;
+    chatBox.appendChild(div);
+  });
+}
